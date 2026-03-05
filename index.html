@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>LIGTAS-AGAD Terrain Assesment Tool</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIGTAS-AGAD Terrain Assesment Tool</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+</head>
+<body>
+
+<div id="sidebar">
+    <div class="header-container">
+        <h3 style="color:var(--highres); margin:0;">LIGTAS-AGAD Terrain Assesment Tool</h3>
+        <button class="btn-secondary" onclick="resetMapView()">Reset View</button>
+    </div>
+    
+    <div class="section">
+        <label>Map View & Tools</label>
+        <select id="mapType" onchange="updateMapType()">
+            <option value="satellite">Google Satellite</option>
+            <option value="topo">OpenTopo (Contours)</option>
+            <option value="hybrid">Google Hybrid</option>
+            <option value="terrain">Google Terrain</option>
+        </select>
+        <button class="btn-gps" onclick="detectLocation()">📍 Use My GPS Location</button>
+    </div>
+
+    <div class="section">
+        <label>Analysis Mode</label>
+        <select id="mode" id="modeSelector">
+            <option value="visible">Visible Reach (LoS)</option>
+            <option value="inverted">Shadow Zones (Hidden)</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label>Observer Position (Click Map to Pin)</label>
+        <div style="display: flex; gap: 5px;">
+            <input type="number" id="lat" value="12.8797" step="0.0001">
+            <input type="number" id="lng" value="121.7740" step="0.0001">
+        </div>
+        <label>Ground Elevation: <span id="gndVal">--</span>m</label>
+    </div>
+
+    <div class="section">
+        <label>Height & Range</label>
+        <input type="number" id="obsHeight" value="30" placeholder="Observer Height (m)">
+        <select id="radius">
+            <option value="5">5 km Radius</option>
+            <option value="10" selected>10 km Radius</option>
+            <option value="20">20 km Radius</option>
+        </select>
+        <label>Resolution</label>
+        <select id="resDetail">
+            <option value="0.3">High (0.3km spacing)</option>
+            <option value="0.6" selected>Standard (0.6km spacing)</option>
+        </select>
+    </div>
+
+    <button class="btn-run" id="genBtn" onclick="runAnalysis()">Run Analysis</button>
+    
+    <div id="progress-bar-container"><div id="progress-bar"></div></div>
+    <div id="status">Ready. Click anywhere on the map to drop a pin.</div>
+    
+    <div class="export-group" id="exportGroup">
+        <button class="btn-geojson" onclick="downloadGeoJSON()">💾 GeoJSON</button>
+        <button class="btn-kml" onclick="downloadKML()">🌎 KML (3D)</button>
+    </div>
+</div>
+
+<div id="map"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
